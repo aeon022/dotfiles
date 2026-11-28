@@ -9,11 +9,15 @@ n=0
 until curl -fs http://localhost:11434 >/dev/null 2>&1; do
   n=$((n + 1))
   # brew meldet manchmal Erfolg, ohne dass launchd den Dienst startet.
-  [ "$n" -eq 5 ] && launchctl kickstart -kp "gui/$(id -u)/homebrew.mxcl.ollama"
+  if [ "$n" -eq 5 ]; then
+    # Der Dienstname hängt von der Homebrew-Version ab.
+    launchctl kickstart -kp "gui/$(id -u)/sh.brew.ollama" 2>/dev/null ||
+      launchctl kickstart -kp "gui/$(id -u)/homebrew.mxcl.ollama" || true
+  fi
   [ "$n" -ge 30 ] && { echo "Ollama antwortet nicht auf Port 11434." >&2; exit 1; }
   sleep 1
 done
 sed 's/#.*//' "$dir/models.txt" | while read -r model _; do
-  [ -n "$model" ] && ollama pull "$model" </dev/null
+  if [ -n "$model" ]; then ollama pull "$model" </dev/null; fi
 done
 ollama list
