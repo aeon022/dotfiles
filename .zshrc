@@ -77,7 +77,9 @@ ZSH_THEME="powerlevel10k/powerlevel10k"
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git bang-hints)
+plugins=(git)
+# bang-hints nur laden, wo es installiert ist.
+[[ -d ${ZSH_CUSTOM:-$ZSH/custom}/plugins/bang-hints || -d $ZSH/plugins/bang-hints ]] && plugins+=(bang-hints)
 
 source $ZSH/oh-my-zsh.sh
 
@@ -122,8 +124,8 @@ export CDPATH="$HOME/.config/zsh/links:$CDPATH"
 
 # missionctl-Suite: kein ANTHROPIC_API_KEY gesetzt -> Tools fallen automatisch
 # auf lokales Ollama zurück (missionctl-core/ai), Default-Modell dabei ist
-# "llama3.2" (nicht gepullt) -> auf "mistral" (vorhanden) umbiegen.
-export OLLAMA_MODEL="mistral"
+# "llama3.2" (nicht gepullt) -> auf "qwen3:8b" umbiegen (siehe ~/.config/ollama/models.txt).
+export OLLAMA_MODEL="qwen3:8b"
 
 if [ -f "$HOME/.config/zsh/converters.zsh" ]; then
 
@@ -169,9 +171,13 @@ export TIMECTL_DATA_DIR="$HOME/Dropbox/Apps/missionctl/timectl"
 export DIARYCTL_DATA_DIR="$HOME/Dropbox/Apps/missionctl/diaryctl"
 
 # AIDER
-alias aider-local='OLLAMA_API_BASE=http://localhost:11434 aider --model ollama_chat/mistral:latest --edit-format whole'
-alias localcode='OLLAMA_API_BASE=http://localhost:11434 aider --model ollama_chat/devstral:24b --edit-format diff --yes-always'
-alias aider-qwen='OLLAMA_API_BASE=http://localhost:11434 aider --model ollama_chat/qwen3:14b --edit-format whole'
+alias aider-local='OLLAMA_API_BASE=http://localhost:11434 aider --model ollama_chat/qwen2.5-coder:7b --edit-format whole'
 
 # Claude Code mit dem Arbeitsaccount (Brücke): eigener Login, eigene Einstellungen
 alias claude-bruecke='CLAUDE_CONFIG_DIR="$HOME/.claude-bruecke" claude'
+
+alias codex-opensandbox='codex --sandbox danger-full-access --ask-for-approval on-request'
+
+# Antigravity CLI (agy): Deaktiviere US-Mac-Option-als-Alt Übersetzung, damit die physische
+# 'ß'-Taste auf österreichischen/deutschen QWERTZ-Tastaturen nicht versehentlich Alt+S (Swarm Board) triggert
+export AGY_CLI_MAC_OPTION_AS_ALT=0
