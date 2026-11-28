@@ -1,0 +1,7 @@
+# Modelle, die jeder Mac bekommt (eines je Zeile). Danach: ~/.config/ollama/setup.sh
+qwen3:8b            # kitty: ctrl+shift+e und ctrl+shift+x (Erklären)
+qwen2.5-coder:7b    # kitty: ctrl+shift+a (Chat)
+# Optional, Zeichen # entfernen:
+# gemma3:4b         # klein und schnell
+# qwen2.5:14b       # besseres Deutsch, 9 GB
+# codestral         # reiner Code, 12 GB
