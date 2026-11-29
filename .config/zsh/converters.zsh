@@ -318,13 +318,17 @@ _claude_link_agents() {
 }
 
 _claude_sync_commit() {
-  local c="$HOME/.claude" p
+  local c="$HOME/.claude" p z
+  # Nie mitnehmen. Lokal in info/exclude, damit es auch vor dem ersten Pull gilt und nie kollidiert.
+  # synced = vom claude.ai-Konto verwaltet, .trash = gelöschte Skills
+  mkdir -p "$c/.git/info"
+  for z in 'skills/synced/' 'skills/.trash/' '.DS_Store' '__pycache__/' 'node_modules/'; do
+    grep -qxF "$z" "$c/.git/info/exclude" 2>/dev/null || print -r -- "$z" >> "$c/.git/info/exclude"
+  done
   git -C "$c" add projects/ history.jsonl settings.json || return 1
   for p in skills agents commands output-styles shared-agents CLAUDE.md keybindings.json; do
     [[ -e "$c/$p" || -n "$(git -C "$c" ls-files -- "$p")" ]] || continue
-    # synced = vom claude.ai-Konto verwaltet, .trash = gelöschte Skills
-    git -C "$c" add -A -- "$p" ':(exclude,glob)skills/synced/**' ':(exclude,glob)skills/.trash/**' \
-      ':(exclude,glob)**/.DS_Store' ':(exclude,glob)**/__pycache__/**' ':(exclude,glob)**/node_modules/**' || return 1
+    git -C "$c" add -A -- "$p" || return 1
   done
   git -C "$c" diff --cached --quiet || git -C "$c" commit -q -m "sync $(date '+%Y-%m-%d %H:%M')"
 }
