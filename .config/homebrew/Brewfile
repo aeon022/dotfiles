@@ -6,3 +6,9 @@ brew "emacs", restart_service: true
 brew "git"
 brew "xmrig"
 cask "orion"
+
+# Nerd Fonts (kitty: JetBrainsMono Nerd Font Mono; p10k: nerdfont-complete)
+cask "font-jetbrains-mono-nerd-font"
+cask "font-meslo-lg-nerd-font"
+cask "font-symbols-only-nerd-font"
+cask "font-gohufont-nerd-font"
