@@ -298,15 +298,45 @@ ext_pull() {
   echo "\nDone."
 }
 
+# ── Claude-Sync (privates Repo aeon022/claude-sync = ~/.claude) ───────────────
+# Chats, History, Einstellungen, eigene Skills/Agents/Commands und ~/.agents.
+# Plugins kommen über settings.json (enabledPlugins), nicht als Dateien.
+
+# ~/.agents (Skills für Claude, Codex …) liegt im Repo; ~/.agents ist ein Verweis.
+# Vorhandenes wird nie überschrieben: Fehlendes wandert ins Repo, das Original bleibt als Sicherung.
+_claude_link_agents() {
+  local ziel="$HOME/.claude/shared-agents" alt="$HOME/.agents"
+  [[ -L "$alt" ]] && return 0
+  if [[ -d "$alt" ]]; then
+    local sicherung="$HOME/.agents.vor-sync-$(date '+%Y%m%d-%H%M%S')"
+    mkdir -p "$ziel" && rsync -a --ignore-existing --exclude .DS_Store "$alt/" "$ziel/" || return 1
+    mv "$alt" "$sicherung" || return 1
+    echo "~/.agents ins Sync-Repo übernommen (Sicherung: $sicherung)"
+  fi
+  [[ -d "$ziel" && ! -e "$alt" ]] && ln -s .claude/shared-agents "$alt"
+  return 0
+}
+
+_claude_sync_commit() {
+  local c="$HOME/.claude" p
+  git -C "$c" add projects/ history.jsonl settings.json || return 1
+  for p in skills agents commands output-styles shared-agents CLAUDE.md keybindings.json; do
+    [[ -e "$c/$p" || -n "$(git -C "$c" ls-files -- "$p")" ]] || continue
+    # synced = vom claude.ai-Konto verwaltet, .trash = gelöschte Skills
+    git -C "$c" add -A -- "$p" ':(exclude,glob)skills/synced/**' ':(exclude,glob)skills/.trash/**' \
+      ':(exclude,glob)**/.DS_Store' ':(exclude,glob)**/__pycache__/**' ':(exclude,glob)**/node_modules/**' || return 1
+  done
+  git -C "$c" diff --cached --quiet || git -C "$c" commit -q -m "sync $(date '+%Y-%m-%d %H:%M')"
+}
+
 # Sync ~/.claude vor dem Arbeiten (pull)
 # Claude Code schreibt laufend in history.jsonl/settings.json — lokalen Stand
 # erst committen, sonst bricht der Merge mit "would be overwritten" ab.
 claude_pull() {
   echo "=== Claude sync: pull ==="
-  git -C "$HOME/.claude" add projects/ history.jsonl settings.json
-  git -C "$HOME/.claude" diff --cached --quiet || \
-    git -C "$HOME/.claude" commit -m "sync $(date '+%Y-%m-%d %H:%M')"
-  git -C "$HOME/.claude" pull --no-rebase origin main
+  _claude_sync_commit || return 1
+  git -C "$HOME/.claude" pull --no-rebase --no-edit origin main || return 1
+  _claude_link_agents
 }
 
 # Sync ~/.claude nach dem Arbeiten (push)
@@ -314,9 +344,7 @@ claude_pull() {
 # das hier mitzunehmen, sieht das MacBook nicht, welche Plugins aktiv sind.
 claude_push() {
   echo "=== Claude sync: push ==="
-  git -C "$HOME/.claude" add projects/ history.jsonl settings.json
-  git -C "$HOME/.claude" commit -m "sync $(date '+%Y-%m-%d %H:%M')" && \
-  git -C "$HOME/.claude" push origin main
+  _claude_link_agents && _claude_sync_commit && git -C "$HOME/.claude" push origin main
 }
 
 # Alles auf einmal: claude pull → ext pull
