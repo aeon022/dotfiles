@@ -162,10 +162,10 @@ alias postctl-unlock='age -d -i ~/.age/key.txt ~/Dropbox/Apps/missionctl/postctl
 
 # missionctl: Dropbox-Sync für App-Daten (Mac Studio <-> MacBook)
 export BUDGETCTL_DATA_DIR="$HOME/Dropbox/Apps/missionctl/budgetctl"
-export CALCTL_DATA_DIR="$HOME/Dropbox/Apps/missionctl/calctl"
-export TASKCTL_DATA_DIR="$HOME/Dropbox/Apps/missionctl/taskctl"
+# export CALCTL_DATA_DIR="$HOME/Dropbox/Apps/missionctl/calctl"  # lokaler Cache pro Mac (Dropbox-Konflikte, Obsidian sieht .zshrc nicht)
+# export TASKCTL_DATA_DIR="$HOME/Dropbox/Apps/missionctl/taskctl"  # lokaler Cache pro Mac (Dropbox-Konflikte, Obsidian sieht .zshrc nicht)
 export NOTECTL_DATA_DIR="$HOME/Dropbox/Apps/missionctl/notectl"
-export MAILCTL_DATA_DIR="$HOME/Dropbox/Apps/missionctl/mailctl"
+# export MAILCTL_DATA_DIR="$HOME/Dropbox/Apps/missionctl/mailctl"  # lokaler Cache pro Mac (Dropbox-Konflikte, Obsidian sieht .zshrc nicht)
 export HABCTL_DATA_DIR="$HOME/Dropbox/Apps/missionctl/habctl"
 export TIMECTL_DATA_DIR="$HOME/Dropbox/Apps/missionctl/timectl"
 export DIARYCTL_DATA_DIR="$HOME/Dropbox/Apps/missionctl/diaryctl"
