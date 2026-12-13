@@ -136,10 +136,12 @@ fi
 # Node Version Manager (lazy geladen: nvm.sh wird erst beim ersten
 # Aufruf von nvm/node/npm/npx gesourct, spart ~0.7s pro Shell-Start)
 export NVM_DIR="$HOME/.nvm"
+# Standard-Node von nvm sofort vorn im PATH (ohne nvm.sh zu laden): auch Skripte mit «#!/usr/bin/env node»
+# nehmen so nvm-Node statt Homebrew-Node (das bleibt nur für firebase-cli/joplin-cli installiert).
+() { local v=("$NVM_DIR"/versions/node/v$(<"$NVM_DIR/alias/default" 2>/dev/null)*(N/nOn)); [[ -n $v[1] ]] && export PATH="$v[1]/bin:$PATH"; }
 nvm() {
   unset -f nvm node npm npx
-  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-  [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"   # bash_completion bewusst nicht: in zsh → «compdef: _comps: invalid subscript»
   nvm "$@"
 }
 node() { nvm >/dev/null; node "$@"; }
