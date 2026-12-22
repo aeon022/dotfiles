@@ -1,14 +1,343 @@
-tap "homebrew/bundle"
-tap "homebrew/cask"
-tap "homebrew/core"
-tap "homebrew/services"
-brew "emacs", restart_service: true
-brew "git"
-brew "xmrig"
-cask "orion"
-
-# Nerd Fonts (kitty: JetBrainsMono Nerd Font Mono; p10k: nerdfont-complete)
-cask "font-jetbrains-mono-nerd-font"
-cask "font-meslo-lg-nerd-font"
-cask "font-symbols-only-nerd-font"
+tap "asmvik/formulae", "https://github.com/asmvik/homebrew-formulae.git"
+tap "floatpane/floatpane"
+tap "floatpane/matcha"
+tap "jayadamsmorgan/yatoro"
+tap "roniel-rhack/tap"
+# Simple, modern, secure file encryption
+brew "age"
+# All-in-one AI-Powered CLI Chat & Copilot
+brew "aichat"
+# Utility to read Word (.doc) files
+brew "antiword"
+# Resource monitor. C++ version and continuation of bashtop and bpytop
+brew "btop"
+# Pack, ship and run any application as a lightweight container
+brew "docker"
+# Play, record, convert, and stream select audio and video codecs
+brew "ffmpeg"
+# Firebase command-line tools
+brew "firebase-cli"
+# Image format providing lossless and lossy compression for web images
+brew "webp"
+# GitHub command-line tool
+brew "gh"
+# Interpreter for PostScript and PDF
+brew "ghostscript"
+# Quickly rewrite git repository history
+brew "git-filter-repo"
+# Git extension for versioning large files
+brew "git-lfs"
+# Audit git repos for secrets
+brew "gitleaks"
+# Open source programming language to build simple/reliable/efficient software
+brew "go"
+# Deliver Go binaries as fast and easily as possible
+brew "goreleaser"
+# Tools and libraries to manipulate images in select formats
+brew "imagemagick"
+# Tool to unpack installers created by Inno Setup
+brew "innoextract"
+# Note taking and to-do application with synchronization capabilities
+brew "joplin-cli"
+# Lazier way to manage everything docker
+brew "lazydocker"
+# Simple terminal UI for git commands
+brew "lazygit"
+# Create modern online books from Markdown files
+brew "mdbook"
+# Ambitious Vim-fork focused on extensibility and agility
+brew "neovim"
+# Tiny, lightning fast, feature-packed file manager
+brew "nnn"
+# Blingful character graphics/TUI library
+brew "notcurses"
+# Create, run, and share large language models (LLMs)
+brew "ollama", restart_service: :changed
+# Swiss-army knife of markup format conversion
+brew "pandoc"
+# Execute binaries from Python packages in isolated environments
+brew "pipx"
+# Theme for zsh
+brew "powerlevel10k"
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.14"
+# QR Code generation
+brew "qrencode"
+# Command driven spotify player
+brew "spotify_player"
+# Non-interactive SSH password auth
+brew "sshpass"
+# Open source continuous file synchronization application
+brew "syncthing", restart_service: :changed
+# Interactive TUI for Homebrew
+brew "taproom"
+# Markup-based typesetting system
+brew "typst"
+# Your CLI home video recorder
+brew "vhs"
+# Pager/text based browser
+brew "w3m"
+# Convert HTML to PDF
+brew "weasyprint"
+# A beautiful and functional email client for your terminal.
+brew "floatpane/matcha/matcha", trusted: true
+# Chromium based browser
+cask "arc"
+# Web browser focusing on privacy
+cask "brave-browser"
+# OpenAI's official ChatGPT desktop app
+cask "chatgpt"
+# Anthropic's official Claude AI desktop app
+cask "claude"
+# OpenAI's coding agent that runs in your terminal
+cask "codex"
+# Voice and text chat software
+cask "discord"
+# GNU Emacs text editor
+cask "emacs-app", args: { appdir: "/Applications" }
+# Admin user interface for Firebase
+cask "firebase-admin"
+cask "floatpane/floatpane/floatpane"
+# 0xProto patched with Nerd Fonts developer icons
+cask "font-0xproto-nerd-font"
+# IBM 3270 patched with Nerd Fonts developer icons
+cask "font-3270-nerd-font"
+# Adwaita Mono patched with Nerd Fonts developer icons
+cask "font-adwaita-mono-nerd-font"
+# Agave patched with Nerd Fonts developer icons
+cask "font-agave-nerd-font"
+# Annotation Mono patched with Nerd Fonts developer icons
+cask "font-annotationmono-nerd-font"
+# Anonymous Pro patched with Nerd Fonts developer icons
+cask "font-anonymice-nerd-font"
+# Arimo patched with Nerd Fonts developer icons
+cask "font-arimo-nerd-font"
+# Atkinson Hyperlegible Mono patched with Nerd Fonts developer icons
+cask "font-atkynson-mono-nerd-font"
+# Aurulent Sans Mono patched with Nerd Fonts developer icons
+cask "font-aurulent-sans-mono-nerd-font"
+# BigBlue Terminal patched with Nerd Fonts developer icons
+cask "font-bigblue-terminal-nerd-font"
+# Bitstream Vera Sans Mono patched with Nerd Fonts developer icons
+cask "font-bitstream-vera-sans-mono-nerd-font"
+# IBM Plex Mono patched with Nerd Fonts developer icons
+cask "font-blex-mono-nerd-font"
+# Cascadia Code patched with Nerd Fonts developer icons
+cask "font-caskaydia-cove-nerd-font"
+# Cascadia Mono patched with Nerd Fonts developer icons
+cask "font-caskaydia-mono-nerd-font"
+# Code New Roman patched with Nerd Fonts developer icons
+cask "font-code-new-roman-nerd-font"
+# Comic Shanns Mono patched with Nerd Fonts developer icons
+cask "font-comic-shanns-mono-nerd-font"
+# Commit Mono patched with Nerd Fonts developer icons
+cask "font-commit-mono-nerd-font"
+# Cousine patched with Nerd Fonts developer icons
+cask "font-cousine-nerd-font"
+# D2Coding patched with Nerd Fonts developer icons
+cask "font-d2coding-nerd-font"
+# DaddyTimeMono patched with Nerd Fonts developer icons
+cask "font-daddy-time-mono-nerd-font"
+# DejaVu Sans Mono patched with Nerd Fonts developer icons
+cask "font-dejavu-sans-mono-nerd-font"
+# Departure Mono patched with Nerd Fonts developer icons
+cask "font-departure-mono-nerd-font"
+# Droid Sans Mono patched with Nerd Fonts developer icons
+cask "font-droid-sans-mono-nerd-font"
+# Envy Code R patched with Nerd Fonts developer icons
+cask "font-envy-code-r-nerd-font"
+# Fantasque Sans Mono patched with Nerd Fonts developer icons
+cask "font-fantasque-sans-mono-nerd-font"
+# Geometric sans serif typeface with variable weight
+cask "font-figtree"
+# Fira Code patched with Nerd Fonts developer icons
+cask "font-fira-code-nerd-font"
+# Fira patched with Nerd Fonts developer icons
+cask "font-fira-mono-nerd-font"
+# Geist Mono patched with Nerd Fonts developer icons
+cask "font-geist-mono-nerd-font"
+# Go Mono patched with Nerd Fonts developer icons
+cask "font-go-mono-nerd-font"
+# Gohu patched with Nerd Fonts developer icons
 cask "font-gohufont-nerd-font"
+# Google Sans Code patched with Nerd Fonts developer icons
+cask "font-googlesanscode-nerd-font"
+# Hack patched with Nerd Fonts developer icons
+cask "font-hack-nerd-font"
+# Hasklig patched with Nerd Fonts developer icons
+cask "font-hasklug-nerd-font"
+# Heavy Data patched with Nerd Fonts developer icons
+cask "font-heavy-data-nerd-font"
+# Hermit patched with Nerd Fonts developer icons
+cask "font-hurmit-nerd-font"
+# Writing typeface from iA Writer patched with Nerd Fonts developer icons
+cask "font-im-writing-nerd-font"
+# InconsolataGo patched with Nerd Fonts developer icons
+cask "font-inconsolata-go-nerd-font"
+# Inconsolata LGC patched with Nerd Fonts developer icons
+cask "font-inconsolata-lgc-nerd-font"
+# Inconsolata patched with Nerd Fonts developer icons
+cask "font-inconsolata-nerd-font"
+# Sans serif designed for interface text on screens
+cask "font-inter"
+# Intel One Mono patched with Nerd Fonts developer icons
+cask "font-intone-mono-nerd-font"
+# Iosevka patched with Nerd Fonts developer icons
+cask "font-iosevka-nerd-font"
+# Iosevka Term patched with Nerd Fonts developer icons
+cask "font-iosevka-term-nerd-font"
+# Iosevka Term Slab patched with Nerd Fonts developer icons
+cask "font-iosevka-term-slab-nerd-font"
+# JetBrains Mono patched with Nerd Fonts developer icons
+cask "font-jetbrains-mono-nerd-font"
+# Lekton patched with Nerd Fonts developer icons
+cask "font-lekton-nerd-font"
+# Liberation Mono patched with Nerd Fonts developer icons
+cask "font-liberation-nerd-font"
+# Lilex patched with Nerd Fonts developer icons
+cask "font-lilex-nerd-font"
+# MPlus patched with Nerd Fonts developer icons
+cask "font-m+-nerd-font"
+# MartianMono patched with Nerd Fonts developer icons
+cask "font-martian-mono-nerd-font"
+# Meslo LG patched with Nerd Fonts developer icons
+cask "font-meslo-lg-nerd-font"
+# Monaspace patched with Nerd Fonts developer icons
+cask "font-monaspice-nerd-font"
+# Minecraft-inspired programming font with Nerd Fonts icons
+cask "font-monocraft-nerd-font"
+# Monofur patched with Nerd Fonts developer icons
+cask "font-monofur-nerd-font"
+# Monoid patched with Nerd Fonts developer icons
+cask "font-monoid-nerd-font"
+# Mononoki patched with Nerd Fonts developer icons
+cask "font-mononoki-nerd-font"
+# Noto patched with Nerd Fonts developer icons
+cask "font-noto-nerd-font"
+# OpenDyslexic patched with Nerd Fonts developer icons
+cask "font-opendyslexic-nerd-font"
+# Overpass patched with Nerd Fonts developer icons
+cask "font-overpass-nerd-font"
+# ProFont patched with Nerd Fonts developer icons
+cask "font-profont-nerd-font"
+# ProggyCleanTT patched with Nerd Fonts developer icons
+cask "font-proggy-clean-tt-nerd-font"
+# Recursive Mono patched with Nerd Fonts developer icons
+cask "font-recursive-mono-nerd-font"
+# Roboto Mono patched with Nerd Fonts developer icons
+cask "font-roboto-mono-nerd-font"
+# Source Code Pro patched with Nerd Fonts developer icons
+cask "font-sauce-code-pro-nerd-font"
+# San Francisco Mono with programming ligatures and Nerd Fonts icons
+cask "font-sf-mono-nerd-font-ligaturized"
+# Share Tech Mono patched with Nerd Fonts developer icons
+cask "font-shure-tech-mono-nerd-font"
+# Space Mono patched with Nerd Fonts developer icons
+cask "font-space-mono-nerd-font"
+# Icon-only font providing Nerd Fonts symbols for terminal fallback
+cask "font-symbols-only-nerd-font"
+# Terminus patched with Nerd Fonts developer icons
+cask "font-terminess-ttf-nerd-font"
+# Tinos patched with Nerd Fonts developer icons
+cask "font-tinos-nerd-font"
+# Ubuntu Mono patched with Nerd Fonts developer icons
+cask "font-ubuntu-mono-nerd-font"
+# Ubuntu patched with Nerd Fonts developer icons
+cask "font-ubuntu-nerd-font"
+# Ubuntu Sans patched with Nerd Fonts developer icons
+cask "font-ubuntu-sans-nerd-font"
+# Victor Mono patched with Nerd Fonts developer icons
+cask "font-victor-mono-nerd-font"
+# Zed Mono patched with Nerd Fonts developer icons
+cask "font-zed-mono-nerd-font"
+# Web browser
+cask "google-chrome"
+# Terminal emulator as alternative to Apple's Terminal app
+cask "iterm2"
+# Note taking and to-do application with synchronisation capabilities
+cask "joplin"
+# GPU-based terminal emulator
+cask "kitty"
+# Free cross-platform office suite, fresh version
+cask "libreoffice"
+# Knowledge base that works on top of a local folder of plain text Markdown files
+cask "obsidian"
+# Replacement for Docker Desktop
+cask "orbstack"
+# WebKit based web browser
+cask "orion"
+# Frontend for emulators, game engines and media players (Metal graphics API)
+cask "retroarch-metal"
+# Web browser with built-in email client focusing on customization and control
+cask "vivaldi"
+# Native desktop client for WhatsApp
+cask "whatsapp"
+# Collect, organise, cite, and share research sources
+cask "zotero"
+vscode "andrsdc.base16-themes"
+vscode "anthropic.claude-code"
+vscode "astro-build.astro-vscode"
+vscode "bmewburn.vscode-intelephense-client"
+vscode "bradlc.vscode-tailwindcss"
+vscode "brapifra.phpserver"
+vscode "cimpeanandrei.linux-terminal-flat"
+vscode "cometeer.spacemacs"
+vscode "correiagithubgruvbox.correia-github-gruvbox"
+vscode "cschlosser.doxdocgen"
+vscode "dotjoshjohnson.xml"
+vscode "eamodio.gitlens"
+vscode "ecmel.vscode-html-css"
+vscode "enkia.tokyo-night"
+vscode "esbenp.prettier-vscode"
+vscode "frostmoon-dev.genshin-hsr-themes"
+vscode "gabrielbotan.gruvbox-vim"
+vscode "github.vscode-github-actions"
+vscode "google.geminicodeassist"
+vscode "granddaletech.theme"
+vscode "jeff-hykin.better-cpp-syntax"
+vscode "luqimin.tiny-light"
+vscode "mblode.twig-language-2"
+vscode "mrorz.language-gettext"
+vscode "ms-azuretools.vscode-containers"
+vscode "ms-azuretools.vscode-docker"
+vscode "ms-ceintl.vscode-language-pack-de"
+vscode "ms-edgedevtools.vscode-edge-devtools"
+vscode "ms-python.debugpy"
+vscode "ms-python.isort"
+vscode "ms-python.python"
+vscode "ms-python.vscode-pylance"
+vscode "ms-python.vscode-python-envs"
+vscode "ms-toolsai.jupyter"
+vscode "ms-toolsai.jupyter-keymap"
+vscode "ms-toolsai.jupyter-renderers"
+vscode "ms-toolsai.vscode-jupyter-cell-tags"
+vscode "ms-toolsai.vscode-jupyter-slideshow"
+vscode "ms-vscode-remote.remote-containers"
+vscode "ms-vscode.cmake-tools"
+vscode "ms-vscode.cpp-devtools"
+vscode "ms-vscode.cpptools"
+vscode "ms-vscode.cpptools-extension-pack"
+vscode "ms-vscode.cpptools-themes"
+vscode "mushan.vscode-open-iterm2"
+vscode "openai.chatgpt"
+vscode "openai.codex-audio"
+vscode "pinegrow.pinegrow-vscode"
+vscode "pinegrow.piny"
+vscode "pkief.material-icon-theme"
+vscode "ritwickdey.liveserver"
+vscode "senselogic.solaris"
+vscode "solarliner.linux-themes"
+vscode "tomoki1207.pdf"
+vscode "trentquacks.mocha-transparent"
+vscode "trentquacks.mochatransparent"
+vscode "twxs.cmake"
+vscode "vscode-icons-team.vscode-icons"
+vscode "vscodevim.vim"
+vscode "wesbos.theme-cobalt2"
+vscode "whatwedo.twig"
+vscode "xdebug.php-debug"
+vscode "yash.learnc"
+go "golang.org/x/tools/cmd/deadcode"
+go "golang.org/x/tools/cmd/goimports"
+go "github.com/aeon022/notectl"
+go "github.com/aeon022/signal_loss/cmd/signal_loss"
