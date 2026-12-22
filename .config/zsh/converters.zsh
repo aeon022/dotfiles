@@ -224,7 +224,8 @@ imgtopdf() {
 
 # ── PDF & Dokumente ───────────────────────────────────────────────────────────
 
-alias doc2pdf='/Applications/LibreOffice.app/Contents/MacOS/soffice --headless --convert-to pdf'
+# Headless-LibreOffice sieht ohne eigene fontconfig nur seine mitgelieferten Schriften (Hausschrift/Logo falsch)
+alias doc2pdf='FONTCONFIG_FILE=$HOME/.config/fontconfig/libreoffice.conf /Applications/LibreOffice.app/Contents/MacOS/soffice --headless --convert-to pdf'
 
 # PDF zu DOCX (Standard) oder Markdown (-m) konvertieren
 # Nutzung: pdfconvert [-m|--markdown] [datei.pdf ...]
